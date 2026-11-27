@@ -1,6 +1,7 @@
 # Hanya kode web (backend + frontend) yang masuk repo.
 /*
 !/.gitignore
+!/README.md
 !/backend/
 !/frontend/
 
