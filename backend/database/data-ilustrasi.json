@@ -1,0 +1,297 @@
+{
+  "keterangan": "14 data ilustrasi Tabel 2.4 proposal dan angka hasil perhitungan manual (subbab 2.3.5). Sistem harus menghasilkan angka yang sama sampai 4 desimal (pruning: 2 desimal sesuai Tabel 2.9).",
+  "atribut_urut": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5"
+  ],
+  "data": [
+    {
+      "no": 1,
+      "A1": "Sedang",
+      "A2": "Sedang",
+      "A3": "Rapat",
+      "A4": "Menjelang Panen",
+      "A5": "Cordana",
+      "kelas": "Tinggi"
+    },
+    {
+      "no": 2,
+      "A1": "Sedang",
+      "A2": "Sedang",
+      "A3": "Rapat",
+      "A4": "Generatif Awal",
+      "A5": "Pestalotiopsis",
+      "kelas": "Tinggi"
+    },
+    {
+      "no": 3,
+      "A1": "Tinggi",
+      "A2": "Luas",
+      "A3": "Rapat",
+      "A4": "Vegetatif",
+      "A5": "Cordana",
+      "kelas": "Tinggi"
+    },
+    {
+      "no": 4,
+      "A1": "Sedang",
+      "A2": "Sedang",
+      "A3": "Rapat",
+      "A4": "Generatif Awal",
+      "A5": "Cordana",
+      "kelas": "Tinggi"
+    },
+    {
+      "no": 5,
+      "A1": "Sedang",
+      "A2": "Sedang",
+      "A3": "Renggang",
+      "A4": "Menjelang Panen",
+      "A5": "Sigatoka",
+      "kelas": "Rendah"
+    },
+    {
+      "no": 6,
+      "A1": "Sedang",
+      "A2": "Sedang",
+      "A3": "Renggang",
+      "A4": "Generatif Awal",
+      "A5": "Cordana",
+      "kelas": "Rendah"
+    },
+    {
+      "no": 7,
+      "A1": "Rendah",
+      "A2": "Sedang",
+      "A3": "Renggang",
+      "A4": "Generatif Awal",
+      "A5": "Sigatoka",
+      "kelas": "Rendah"
+    },
+    {
+      "no": 8,
+      "A1": "Rendah",
+      "A2": "Sempit",
+      "A3": "Renggang",
+      "A4": "Generatif Awal",
+      "A5": "Cordana",
+      "kelas": "Rendah"
+    },
+    {
+      "no": 9,
+      "A1": "Sedang",
+      "A2": "Luas",
+      "A3": "Sedang",
+      "A4": "Vegetatif",
+      "A5": "Pestalotiopsis",
+      "kelas": "Sedang"
+    },
+    {
+      "no": 10,
+      "A1": "Sedang",
+      "A2": "Sedang",
+      "A3": "Sedang",
+      "A4": "Menjelang Panen",
+      "A5": "Sigatoka",
+      "kelas": "Sedang"
+    },
+    {
+      "no": 11,
+      "A1": "Tinggi",
+      "A2": "Sedang",
+      "A3": "Sedang",
+      "A4": "Generatif Awal",
+      "A5": "Cordana",
+      "kelas": "Sedang"
+    },
+    {
+      "no": 12,
+      "A1": "Tinggi",
+      "A2": "Luas",
+      "A3": "Sedang",
+      "A4": "Generatif Awal",
+      "A5": "Pestalotiopsis",
+      "kelas": "Sedang"
+    },
+    {
+      "no": 13,
+      "A1": "Sedang",
+      "A2": "Luas",
+      "A3": "Sedang",
+      "A4": "Menjelang Panen",
+      "A5": "Pestalotiopsis",
+      "kelas": "Tinggi"
+    },
+    {
+      "no": 14,
+      "A1": "Sedang",
+      "A2": "Sempit",
+      "A3": "Sedang",
+      "A4": "Vegetatif",
+      "A5": "Pestalotiopsis",
+      "kelas": "Rendah"
+    }
+  ],
+  "harapan": {
+    "akar": {
+      "entropy": 1.5774,
+      "distribusi": {
+        "Tinggi": 5,
+        "Sedang": 4,
+        "Rendah": 5
+      },
+      "atribut": {
+        "A1": {
+          "gain": 0.3967,
+          "split_info": 1.2871,
+          "gain_ratio": 0.3083
+        },
+        "A2": {
+          "gain": 0.3995,
+          "split_info": 1.3788,
+          "gain_ratio": 0.2898
+        },
+        "A3": {
+          "gain": 1.041,
+          "split_info": 1.5567,
+          "gain_ratio": 0.6687
+        },
+        "A4": {
+          "gain": 0.0309,
+          "split_info": 1.4926,
+          "gain_ratio": 0.0207
+        },
+        "A5": {
+          "gain": 0.2117,
+          "split_info": 1.5306,
+          "gain_ratio": 0.1383
+        }
+      },
+      "rata_rata_gain": 0.416,
+      "terpilih": "A3"
+    },
+    "cabang_A3_Sedang": {
+      "entropy": 1.2516,
+      "atribut": {
+        "A1": {
+          "gain": 0.2516,
+          "split_info": 0.9183,
+          "gain_ratio": 0.274,
+          "pemisahan_sah": true
+        },
+        "A2": {
+          "gain": 0.7925,
+          "split_info": 1.4591,
+          "gain_ratio": 0.5431,
+          "pemisahan_sah": true
+        },
+        "A4": {
+          "gain": 0.585,
+          "split_info": 1.585,
+          "gain_ratio": 0.3691,
+          "pemisahan_sah": true
+        },
+        "A5": {
+          "gain": 0.2516,
+          "split_info": 1.2516,
+          "gain_ratio": 0.201,
+          "pemisahan_sah": false
+        }
+      },
+      "rata_rata_gain": 0.4702,
+      "terpilih": "A2",
+      "catatan": "Rata-rata gain dihitung dari SEMUA atribut yang dievaluasi di simpul (termasuk yang pemisahannya tidak sah); hanya atribut sah yang boleh dipilih."
+    },
+    "pohon_penuh": {
+      "struktur": "A3{Rapat:Tinggi, Renggang:Rendah, Sedang:A2{Luas:Sedang(3,salah 1), Sedang:Sedang(2), Sempit:Rendah(1)}}",
+      "benar_data_latih": 13,
+      "jumlah_simpul": 7,
+      "jumlah_daun": 5
+    },
+    "pruning": {
+      "cf": 0.25,
+      "z": 0.69,
+      "daun": [
+        {
+          "simpul": "A2=Luas",
+          "N": 3,
+          "E": 1,
+          "U": 1.06,
+          "E_plus_U": 2.06
+        },
+        {
+          "simpul": "A2=Sedang",
+          "N": 2,
+          "E": 0,
+          "U": 1.0,
+          "E_plus_U": 1.0
+        },
+        {
+          "simpul": "A2=Sempit",
+          "N": 1,
+          "E": 0,
+          "U": 0.75,
+          "E_plus_U": 0.75
+        }
+      ],
+      "subpohon_A2": 3.81,
+      "ganti_satu_daun_Sedang": {
+        "N": 6,
+        "E": 2,
+        "U": 1.34,
+        "E_plus_U": 3.34
+      },
+      "subpohon_A2_dipangkas": true,
+      "akar_tiga_daun": 5.68,
+      "akar_jadi_satu_daun": {
+        "N": 14,
+        "E": 9,
+        "E_plus_U": 10.61
+      },
+      "akar_dipangkas": false
+    },
+    "pohon_pruning": {
+      "struktur": "A3{Rapat:Tinggi, Renggang:Rendah, Sedang:Sedang}",
+      "aturan": [
+        {
+          "no": "R1",
+          "kondisi": "JIKA A3 = Rapat",
+          "kelas": "Tinggi"
+        },
+        {
+          "no": "R2",
+          "kondisi": "JIKA A3 = Renggang",
+          "kelas": "Rendah"
+        },
+        {
+          "no": "R3",
+          "kondisi": "JIKA A3 = Sedang",
+          "kelas": "Sedang"
+        }
+      ],
+      "benar_data_latih": 12,
+      "akurasi_latih": 0.8571,
+      "salah": [
+        13,
+        14
+      ],
+      "jumlah_simpul": 4,
+      "jumlah_daun": 3
+    },
+    "contoh_klasifikasi": {
+      "input": {
+        "A1": "Tinggi",
+        "A2": "Sedang",
+        "A3": "Sedang",
+        "A4": "Vegetatif",
+        "A5": "Sigatoka"
+      },
+      "aturan": "R3",
+      "kelas": "Sedang"
+    }
+  },
+  "koreksi_tabel_2_4": "Data Tabel 2.4 yang tercetak di proposal tidak konsisten dengan Tabel 2.5, 2.6, 2.7, dan 2.8 untuk atribut A1 dan A4. Empat sel dikoreksi agar SEMUA angka perhitungan manual terpenuhi: No.8 A4 Vegetatif->Generatif Awal; No.11 A1 Sedang->Tinggi; No.12 A4 Vegetatif->Generatif Awal; No.14 A4 Menjelang Panen->Vegetatif. Kelas tidak berubah, pohon dan aturan tidak berubah."
+}

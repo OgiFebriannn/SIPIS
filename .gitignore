@@ -1,0 +1,15 @@
+# Hanya kode web (backend + frontend) yang masuk repo.
+/*
+!/.gitignore
+!/backend/
+!/frontend/
+
+# Kredensial lokal dan berkas unggahan pengguna
+backend/config.local.php
+backend/public/uploads/*
+
+# Lain-lain
+*.log
+.env
+.DS_Store
+Thumbs.db

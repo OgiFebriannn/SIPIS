@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Masuk · SIPIS</title>
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="/assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/assets/css/app.css">
+</head>
+<body>
+  <div class="login-latar">
+    <section class="login-sisi">
+      <div class="d-flex align-items-center gap-2">
+        <span class="brand-logo"><i class="bi bi-flower1"></i></span>
+        <strong>SIPIS</strong>
+      </div>
+      <div class="my-4 position-relative">
+        <h1>Tentukan seberapa mendesak penyakit daun pisang harus ditangani.</h1>
+        <p class="mt-3">Pilih penyakit yang ditemukan, isi kondisi kebun, dan dapatkan prioritas penanganan beserta
+          rekomendasi tindakan. Aturan keputusan dibentuk dengan Decision Tree C4.5 dari penilaian pakar.</p>
+        <ul class="list-unstyled mt-4 d-grid gap-2 small">
+          <li><i class="bi bi-exclamation-octagon-fill me-2"></i><strong>Tinggi</strong> — penanganan segera</li>
+          <li><i class="bi bi-clock-fill me-2"></i><strong>Sedang</strong> — penanganan terjadwal</li>
+          <li><i class="bi bi-eye-fill me-2"></i><strong>Rendah</strong> — pemantauan rutin</li>
+        </ul>
+      </div>
+      <small class="opacity-75 position-relative">Program Studi Teknik Informatika · Universitas Muhammadiyah Kalimantan Timur</small>
+      <svg class="login-daun" viewBox="0 0 200 200" aria-hidden="true"><path d="M20 180C20 90 80 25 185 15c-8 108-70 168-160 170z" fill="#fff"/><path d="M30 172 150 50M70 132l-6-40M100 102l-4-38M70 132l40 4M100 102l40 2" stroke="#1B5E20" stroke-width="6" fill="none" stroke-linecap="round"/></svg>
+    </section>
+
+    <section class="login-form">
+      <form id="form-login" novalidate>
+        <h2 class="h3 mb-1">Masuk</h2>
+        <p class="text-muted mb-4">Gunakan akun yang diberikan admin.</p>
+        <div id="info-login"></div>
+        <div class="mb-3">
+          <label class="form-label" for="username">Username</label>
+          <div class="input-group">
+            <span class="input-group-text bg-white"><i class="bi bi-person"></i></span>
+            <input class="form-control" id="username" name="username" autocomplete="username" required autofocus>
+          </div>
+        </div>
+        <div class="mb-4">
+          <label class="form-label" for="password">Password</label>
+          <div class="input-group">
+            <span class="input-group-text bg-white"><i class="bi bi-lock"></i></span>
+            <input class="form-control" id="password" name="password" type="password" autocomplete="current-password" required>
+            <button class="btn btn-outline-secondary" type="button" id="lihat-password" aria-label="Tampilkan password"><i class="bi bi-eye"></i></button>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-lg w-100" type="submit" data-memuat="Memeriksa…">Masuk</button>
+      </form>
+    </section>
+  </div>
+  <script src="/assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script type="module" src="/assets/js/pages/login.js"></script>
+</body>
+</html>
