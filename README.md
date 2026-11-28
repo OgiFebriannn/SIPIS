@@ -1,95 +1,34 @@
-# SIPIS — Sistem Penentuan Prioritas Penanganan Penyakit Daun Pisang
+# SPK Daun Pisang
 
-Aplikasi web untuk menentukan **prioritas penanganan** serangan penyakit daun pisang (Sigatoka, Pestalotiopsis,
-Cordana) berdasarkan kondisi kebun, menggunakan **Decision Tree C4.5**. Pakar memberi label pada kasus (data latih),
-C4.5 membentuk aturan IF–THEN, lalu petani atau penyuluh mengisi kondisi kebun dan mendapatkan kelas prioritas
-beserta rekomendasi tindakan.
+Frontend Laravel 12, Blade, dan Tailwind CSS untuk menentukan prioritas penanganan penyakit daun pisang. Demo memakai penyimpanan browser. Akun, perubahan data, dan riwayat dapat dicoba tanpa MySQL atau proses migrasi.
 
-| Kelas | Arti |
-|---|---|
-| Tinggi | Penanganan segera |
-| Sedang | Penanganan terjadwal |
-| Rendah | Pemantauan rutin |
+## Menjalankan demo
 
-Atribut (semua kategorikal): curah hujan seminggu (A1), luas kebun terdampak (A2), jarak antartanaman (A3),
-fase pertumbuhan (A4), dan jenis penyakit (A5).
+Gunakan PHP 8.4 dari MAMP jika mengikuti versi dependensi yang terkunci saat ini. Pada folder proyek, jalankan:
 
-## Fitur
-
-**Admin (pakar)**
-- Kelola data penyakit (dengan foto gejala), rekomendasi tindakan per kelas, atribut dan batas tingkatnya, data latih, dan akun pengguna
-- Bangun pohon C4.5: entropy, gain, split info, gain ratio, minimal 2 data per cabang, pessimistic error pruning (CF 25%)
-- Visualisasi pohon, tabel aturan IF–THEN (ekspor CSV), dan rincian perhitungan tiap simpul
-- Evaluasi model dengan stratified 10-fold cross validation: confusion matrix, accuracy, precision, recall; pohon penuh dibandingkan dengan pohon pruning
-- Riwayat klasifikasi dan laporan siap cetak
-
-**Pengguna (petani/penyuluh)**
-- Klasifikasi dua langkah: pilih penyakit, isi kondisi kebun (dengan kalkulator bantu)
-- Hasil prioritas, aturan yang dipakai, jalur keputusan, dan rekomendasi tindakan
-- Riwayat klasifikasi pribadi
-
-## Teknologi
-
-- **Backend:** PHP 8.2 native (tanpa framework, tanpa Composer), REST API JSON, PDO MySQL
-- **Database:** MySQL 8
-- **Frontend:** HTML, Bootstrap 5.3, Bootstrap Icons, JavaScript (ES module), tanpa build step; library disimpan lokal sehingga bisa berjalan tanpa internet
-
-## Struktur
-
-```
-backend/
-├── public/index.php        front controller /api
-├── dev-router.php          router untuk server bawaan PHP
-├── config.php              konfigurasi (bisa ditimpa config.local.php)
-├── src/
-│   ├── Core/               router, request/response, database, auth, validator
-│   ├── Controllers/        satu controller per resource
-│   ├── Repositories/       semua query SQL
-│   └── Services/C45/       algoritma C4.5 murni (tanpa database)
-├── database/               schema.sql, seed.php, data-ilustrasi.json
-└── tests/                  uji perhitungan manual & uji black box API
-frontend/
-├── index.html              halaman login
-├── admin/  pengguna/       halaman per peran
-└── assets/                 css, js, gambar, vendor
+```bash
+npm run build
+php artisan serve --host=127.0.0.1
 ```
 
-## Menjalankan
+Buka <http://127.0.0.1:8000/login>. Pada salinan baru, siapkan dependensi dengan `composer install` dan `npm ci`, salin `.env.example` ke `.env`, lalu jalankan `php artisan key:generate`. Demo menggunakan `APP_ENV=local` dan `SESSION_DRIVER=file`.
 
-Kebutuhan: PHP 8.2+ (ekstensi `pdo_mysql`, `fileinfo`, `mbstring`) dan MySQL 8 (mis. dari Laragon atau XAMPP).
+| Peran | Nama pengguna | Kata sandi |
+| --- | --- | --- |
+| Admin | `admin` | `demo123` |
+| Pengguna | `pengguna` | `demo123` |
 
-1. Buat database `sipis_db` beserta tabelnya, lalu isi data awal (jalankan dari folder repo):
-   ```powershell
-   Get-Content backend\database\schema.sql | mysql -u root
-   php backend\database\seed.php
-   ```
-   `schema.sql` menghapus dan membuat ulang semua tabel di `sipis_db`.
-2. Jalankan server dan buka http://localhost:8000:
-   ```powershell
-   php -S localhost:8000 -t frontend backend/dev-router.php
-   ```
+## Mencoba alur
 
-Kredensial database lain bisa ditimpa di `backend/config.local.php`, yang mengembalikan array dengan kunci sama
-seperti `config.php`. File ini tidak ikut di repo.
+- **Pengguna** dapat memilih penyakit, mengisi kondisi kebun, melihat hasil ilustrasi, dan menyimpannya ke riwayat.
+- **Admin** dapat mencoba perubahan data, membuka pohon dan aturan ilustrasi, menjalankan simulasi evaluasi, melihat riwayat, dan mencetak laporan. Halaman laporan kosong sampai Pengguna menyimpan hasil di browser yang sama.
+- Pada formulir tambah penyakit dan atribut, bagian **Uji dengan susunan awal khusus** menyediakan skenario Cordana dan A6 saat entri tersebut sudah tercatat dalam data awal.
+- **Kosongkan contoh** di halaman Model C4.5 dapat digunakan untuk mencoba keadaan model belum tersedia. Pilih **Bangun pohon** untuk memuatnya kembali.
+- Status masuk berlaku di tab aktif. Perubahan data dan riwayat demo bertahan dalam penyimpanan situs di browser.
 
-Seed membuat akun contoh untuk pengembangan (lihat komentar di `backend/database/seed.php`).
-**Ganti password akun tersebut sebelum aplikasi dipakai atau di-hosting.**
+Pohon dan aturan demo mengikuti contoh proposal. Nilai 10-fold pada halaman evaluasi adalah simulasi untuk menguji UI. Data asli, autentikasi, mesin C4.5, dan evaluasi penelitian masuk tahap integrasi.
 
-## Pengujian
+## Foto
 
-```powershell
-php backend\tests\c45_fixture_test.php   # hasil C4.5 dibandingkan dengan perhitungan manual (tanpa database)
-php backend\tests\api_smoke_test.php     # skenario black box lewat HTTP pada database terpisah sipis_test
-```
-
-Uji API membuat ulang database `sipis_test` dan menyalakan server uji sendiri di port 8765, sehingga `sipis_db`
-tidak tersentuh.
-
-## Catatan
-
-- Batas tingkat atribut dan isi rekomendasi tindakan pada seed masih contoh. Ganti dengan hasil wawancara pakar
-  lewat menu **Atribut** dan **Rekomendasi**.
-- Data latih bawaan adalah 14 data ilustrasi untuk pengujian, bukan data pakar.
-- Kinerja model menunjukkan kesesuaian dengan penilaian pakar, bukan kebenaran mutlak di lapangan.
-
-Dibuat sebagai bagian dari penelitian skripsi Program Studi Teknik Informatika, Universitas Muhammadiyah Kalimantan Timur.
+- Foto kebun oleh Brian Snelson, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Banana_plantation_-_Flickr_-_exfordy.jpg), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). Ditampilkan dengan pemotongan untuk tata letak.
+- Foto contoh Sigatoka, Pestalotiopsis, dan Cordana dari [Tabel 2 publikasi BananaLSD oleh Arman dkk.](https://pmc.ncbi.nlm.nih.gov/articles/PMC10562173/#tbl2), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Foto hanya untuk ilustrasi.

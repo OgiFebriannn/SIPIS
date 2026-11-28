@@ -1,0 +1,258 @@
+@import 'tailwindcss';
+
+@source '../views/**/*.blade.php';
+@source '../js/**/*.js';
+
+@theme {
+    --font-sans: "Aptos", "Segoe UI", system-ui, sans-serif;
+    --font-display: Georgia, "Times New Roman", serif;
+    --color-paper: #f6f7f1;
+    --color-ink: #18251d;
+    --color-muted: #58655d;
+    --color-line: #dde4dc;
+    --color-forest: #174531;
+    --color-forest-dark: #103423;
+    --color-leaf-soft: #e9f0e4;
+    --color-lime-action: #e4efab;
+}
+
+@layer base {
+    body { @apply bg-paper font-sans text-ink antialiased; }
+    body:has(.login-layout) { @apply bg-white; }
+    [hidden] { display: none !important; }
+    :focus-visible { @apply outline-2 outline-offset-3 outline-forest; }
+    h1, h2, h3 { @apply font-semibold; }
+    h1 { @apply font-display text-[clamp(2.3rem,5vw,3.7rem)] leading-[1.02] font-normal tracking-[-0.045em]; }
+    h2 { @apply text-lg leading-tight tracking-tight; }
+    h3 { @apply text-base leading-tight; }
+    button:not(:disabled) { cursor: pointer; }
+    button:disabled { @apply cursor-not-allowed opacity-50; }
+    input, select, textarea { min-width: 0; }
+    input[type="radio"] { accent-color: var(--color-forest); }
+    table { @apply w-full border-collapse text-left text-sm; }
+    th { @apply whitespace-nowrap bg-[#eff3ed] px-4 py-3 text-xs font-semibold text-[#435449]; }
+    td { @apply border-t border-line px-4 py-3.5 align-middle; overflow-wrap: anywhere; }
+    tbody tr:hover { @apply bg-[#f8faf6]; }
+}
+
+@layer components {
+    .icon { @apply size-5 shrink-0; }
+    .muted, .intro { @apply text-muted; }
+    .intro { @apply mt-2.5 max-w-2xl text-sm leading-6 sm:text-base; }
+    .btn {
+        @apply inline-flex min-h-11 max-w-full items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-center text-sm leading-snug font-semibold transition-colors;
+    }
+    .btn .icon { @apply size-4; }
+    .btn-primary { @apply bg-forest text-white hover:bg-forest-dark; }
+    .btn-secondary { @apply border border-line bg-white text-forest hover:border-[#aebcaf] hover:bg-leaf-soft; }
+    .btn-lime { @apply bg-lime-action text-forest-dark hover:bg-[#f3f9ce]; }
+    .btn-danger { @apply bg-[#9b3028] text-white hover:bg-[#7f241c]; }
+    .icon-button { @apply inline-grid size-10 shrink-0 place-items-center rounded-md text-muted hover:bg-leaf-soft hover:text-forest; }
+    .text-link { @apply inline-flex items-center gap-1.5 text-sm font-semibold text-forest underline-offset-4 hover:underline; }
+    .text-link .icon { @apply size-4; }
+    .danger { @apply text-[#a2372e]; }
+    .notice { @apply my-3 rounded-lg border border-[#c6d7c7] bg-[#edf5ea] px-4 py-3 text-sm leading-relaxed text-forest; }
+    .notice.error { @apply border-[#ecc6c1] bg-[#fff0ed] text-[#91281f]; }
+    .toast { @apply fixed right-4 bottom-4 left-4 z-50 rounded-lg bg-forest-dark px-5 py-3 text-sm font-medium text-white shadow-lg sm:left-auto; }
+
+    .brand { @apply flex min-w-0 items-center gap-3 leading-tight; }
+    .brand-mark { @apply grid size-10 shrink-0 place-items-center rounded-[11px] bg-forest text-lime-action; }
+    .brand-mark .icon { @apply size-6; }
+    .brand strong { @apply block text-[15px] font-bold tracking-tight; }
+    .brand small { @apply mt-1 block text-[11px] text-muted; }
+
+    .workspace { @apply min-h-screen; }
+    .workspace-body { @apply min-w-0; }
+    .sidebar {
+        @apply fixed inset-y-0 left-0 z-30 flex w-[min(17rem,84vw)] -translate-x-full flex-col overflow-y-auto border-r border-line bg-white px-4 pt-6 pb-4 transition-transform;
+    }
+    .workspace.menu-open .sidebar { @apply translate-x-0; }
+    .sidebar-head { @apply mb-7 flex items-center justify-between gap-1; }
+    .brand-link { @apply ml-2 block; }
+    .nav-caption { @apply mt-5 mb-2 px-3 text-[11px] font-semibold tracking-[0.08em] text-muted uppercase; }
+    .sidebar ul { @apply space-y-1; }
+    .sidebar nav a, .logout { @apply flex min-h-10 w-full items-center gap-2.5 rounded-md px-3 py-2 text-left text-[13px] font-medium text-[#48574d] hover:bg-[#f3f5f1] hover:text-forest; }
+    .sidebar nav a[aria-current] { @apply bg-leaf-soft font-semibold text-forest; }
+    .sidebar nav .icon, .logout .icon { @apply size-[17px]; }
+    .sidebar-bottom { @apply mt-auto pt-6; }
+    .logout { @apply border-t border-line; }
+    .menu-overlay { @apply fixed inset-0 z-20 hidden bg-[#10261db0]; }
+    .workspace.menu-open .menu-overlay { @apply block; }
+    .topbar { @apply flex min-h-[69px] items-center justify-between gap-2 border-b border-line bg-white px-4 sm:px-7; }
+    .topbar-location, .topbar-right, .account { @apply flex items-center gap-2 sm:gap-3; }
+    .topbar-location { @apply min-w-0 text-sm; }
+    .topbar-location strong { @apply font-semibold; }
+    .topbar-area { @apply hidden text-muted sm:inline; }
+    .topbar-area span { @apply mx-2 text-[#829186]; }
+    .demo-label { @apply inline-flex shrink-0 items-center gap-1.5 rounded-full border border-line bg-[#f7f9f4] px-2.5 py-1 text-xs font-medium text-forest; }
+    .demo-label > span { @apply size-1.5 rounded-full bg-[#658841]; }
+    .account { @apply hidden border-l border-line pl-3 text-xs sm:flex; }
+    .account strong, .account small { @apply block; }
+    .account small { @apply mt-0.5 text-muted; }
+    .avatar { @apply grid size-8 shrink-0 place-items-center rounded-full bg-leaf-soft text-[11px] font-semibold text-forest; }
+    .content { @apply mx-auto max-w-[1500px] px-4 pt-6 pb-12 sm:px-7 sm:pt-8 xl:px-10; }
+    .access-shell { @apply mx-auto grid min-h-screen max-w-xl content-center justify-items-start gap-5 p-6; }
+
+    .hero { @apply relative isolate overflow-hidden rounded-2xl bg-forest-dark text-white md:grid md:grid-cols-[1.25fr_1fr]; }
+    .hero-copy { @apply relative z-10 grid content-center justify-items-start px-6 py-8 sm:px-9 sm:py-11; }
+    .hero-copy p { @apply mt-4 mb-6 max-w-md text-sm leading-relaxed text-[#dce7d7] sm:text-base; }
+    .hero-photo, .login-photo {
+        background-color: #254a37;
+        background-image: linear-gradient(to top, #0b281dc9, transparent 55%), var(--farm);
+        background-position: center;
+        background-size: cover;
+    }
+    .hero-photo { @apply flex min-h-34 items-end justify-end p-3 md:min-h-0; }
+    .hero-photo a, .login-photo a { @apply text-xs text-white underline decoration-white/60 underline-offset-3; }
+    .page-heading { @apply mb-6 flex flex-wrap items-end justify-between gap-4 sm:mb-8; }
+    .page-actions { @apply flex flex-wrap items-center gap-3; }
+    .section-header { @apply mb-4 flex flex-wrap items-center justify-between gap-3; }
+    .section-header h2 { @apply text-xl; }
+    .panel { @apply min-w-0 overflow-hidden rounded-xl border border-line bg-white; }
+    .padded, .form-panel { @apply p-4 sm:p-5; }
+    .form-panel { @apply max-w-4xl sm:p-6; }
+    .metrics-grid { @apply grid grid-cols-2 gap-2.5 lg:grid-cols-4 lg:gap-3.5; }
+    .dashboard-metrics { @apply my-4 sm:my-5; }
+    .metric { @apply flex items-center gap-2 p-3 transition-colors hover:border-[#9fb39f] sm:gap-3 sm:p-4; }
+    .metric strong, .metric small { @apply block; }
+    .metric strong { @apply text-2xl leading-none font-semibold tracking-tight; }
+    .metric small { @apply mt-1.5 text-xs leading-tight text-muted; }
+    .metric-icon { @apply grid size-9 shrink-0 place-items-center rounded-lg bg-leaf-soft text-forest sm:size-10; }
+    .metric-arrow { @apply ml-auto hidden size-4 text-muted xl:block; }
+    .split-grid { @apply grid gap-4 min-[1160px]:grid-cols-[1.5fr_1fr]; }
+    .content-section { @apply mt-6; }
+    .model-summary > h2 { @apply mt-3; }
+    .model-summary > p { @apply mt-1 text-sm text-muted; }
+    .model-summary dl { @apply my-3 divide-y divide-line text-sm; }
+    .model-summary dl div { @apply flex items-center justify-between gap-2 py-2.5; }
+    .model-summary dt { @apply text-muted; }
+    .model-summary dd { @apply text-right font-semibold; }
+
+    .disease-grid { @apply grid gap-3 sm:grid-cols-3; }
+    .disease-card { @apply grid grid-cols-[80px_minmax(0,1fr)] sm:grid-cols-1; }
+    .disease-card img, .disease-option > img { @apply size-full max-h-40 object-cover object-center; }
+    .disease-card img { @apply min-h-28 sm:h-28; }
+    .disease-card div { @apply p-3.5; }
+    .disease-card p, .disease-choice small { @apply mt-1 block text-sm leading-snug text-muted; }
+    .media-credit { @apply mt-2 text-xs text-muted; }
+    .media-credit a { @apply underline underline-offset-2; }
+    .disease-option { @apply block cursor-pointer border-2 border-transparent outline outline-line transition-colors hover:outline-[#97af99]; }
+    .disease-option:has(input:checked) { @apply border-forest bg-[#f2f7ee] outline-forest; }
+    .disease-option:focus-within { @apply outline-2 outline-offset-2 outline-forest; }
+    .disease-option > img { @apply h-34 bg-[#e7ede2] object-contain sm:h-40; }
+    .disease-choice { @apply flex items-start gap-2.5 p-4; }
+    .disease-choice input { @apply mt-1 size-4 shrink-0; }
+    .disease-choice strong { @apply text-base font-semibold; }
+
+    .toolbar { @apply flex flex-wrap items-center justify-between gap-3 p-4; }
+    .search-field { @apply flex min-h-10 w-full items-center gap-2 rounded-lg border border-line bg-[#fbfcfa] px-3 text-muted sm:max-w-[22rem]; }
+    .search-field .icon { @apply size-4; }
+    .search-field input { @apply min-h-10 w-full text-sm text-ink outline-none; }
+    .search-field:focus-within { @apply outline-2 outline-offset-1 outline-forest; }
+    .inline-field { @apply flex flex-wrap items-center gap-2 text-sm text-muted; }
+    .inline-field select { @apply min-h-10 rounded-lg border border-line bg-white px-2 text-sm text-ink; }
+    .table-scroll { @apply min-w-0 overflow-x-auto; }
+    .table-footer { @apply border-t border-line p-3 text-sm text-muted; }
+    .table-disease { @apply flex items-center gap-2.5; }
+    .table-disease img { @apply size-9 shrink-0 rounded-md object-cover; }
+    .row-actions { @apply flex gap-3 whitespace-nowrap; }
+    .empty { @apply px-4 py-9 text-center text-sm text-muted; }
+    .tag { @apply inline-flex w-fit rounded-full bg-leaf-soft px-2.5 py-1 text-xs leading-tight font-semibold whitespace-nowrap text-forest; }
+    .priority-tinggi { @apply bg-[#fae4e0] text-[#902c23]; }
+    .priority-sedang { @apply bg-[#f9edc8] text-[#765001]; }
+    .priority-rendah { @apply bg-[#e6f0de] text-[#33592b]; }
+    .dialog { @apply fixed inset-0 m-auto max-h-[calc(100dvh-2rem)] w-[min(41rem,calc(100%-2rem))] overflow-y-auto rounded-xl border border-line bg-white p-4 text-ink shadow-xl sm:p-6; }
+    .dialog::backdrop { background: #0b281d91; }
+    .dialog-header { @apply mb-4 flex items-center justify-between gap-3 border-b border-line pb-2; }
+    .dialog-header h2 { @apply text-xl; }
+    .demo-fixture { @apply mt-4 rounded-lg border border-line bg-paper p-3 text-sm text-muted; }
+    .demo-fixture summary { @apply cursor-pointer font-semibold text-forest; }
+    .demo-fixture p { @apply my-2; }
+    .demo-fixture label { @apply flex items-center gap-2; }
+
+    .field-grid { @apply grid gap-4 sm:grid-cols-2; }
+    .field { @apply grid content-start gap-1.5 text-sm font-semibold; }
+    .field input, .field textarea, .field select { @apply min-h-11 w-full rounded-lg border border-[#cdd8cc] bg-white px-3 py-2.5 text-sm font-normal text-ink; }
+    .field :user-invalid { @apply border-[#b53e36]; }
+    .field small { @apply text-xs leading-relaxed font-normal text-muted; }
+    .field + .field { @apply mb-3; }
+    .field-grid .field + .field { @apply mb-0; }
+    .field-grid + .field, .field-grid + .notice { @apply mt-4; }
+    .form-actions { @apply mt-5 flex flex-wrap justify-end gap-2.5; }
+    .steps { @apply mb-5 flex flex-wrap items-center gap-x-5 gap-y-2.5 text-sm text-muted; }
+    .steps li { @apply flex items-center gap-2; }
+    .steps span { @apply grid size-6 place-items-center rounded-full border border-line bg-white text-xs; }
+    .steps [aria-current] { @apply font-semibold text-forest; }
+    .steps [aria-current] span { @apply border-forest bg-forest text-white; }
+
+    .priority-summary { @apply flex flex-wrap items-center justify-between gap-3 rounded-xl px-5 py-5 sm:px-7; }
+    .priority-summary span { @apply text-xs font-semibold; }
+    .priority-summary h2 { @apply mt-1 font-display text-4xl font-normal; }
+    .priority-summary p { @apply mt-2 text-sm; }
+    .priority-summary > strong { @apply rounded-lg bg-white/75 px-3 py-2 text-sm; }
+    .result-grid { @apply mt-4 min-[1160px]:grid-cols-2; }
+    .detail-list { @apply my-3 divide-y divide-line text-sm; }
+    .detail-list div { @apply grid grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)] gap-3 py-2.5; }
+    .detail-list dt { @apply text-muted; }
+    .detail-list dd { @apply text-right font-semibold; overflow-wrap: anywhere; }
+    .result-disease { @apply mb-4 flex items-center gap-3; }
+    .result-disease img { @apply size-16 shrink-0 rounded-md object-cover; }
+    .result-disease p { @apply mt-1 text-sm text-muted; }
+    .rule-callout { @apply my-2.5 rounded-md border-l-2 border-forest bg-leaf-soft p-3 text-sm; }
+    .action-list { @apply my-2 list-disc pl-5 text-sm; }
+
+    .tabs { @apply mb-5 flex flex-wrap gap-4 border-b border-line text-sm font-semibold; }
+    .tabs a { @apply border-b-2 border-transparent px-2 py-2.5 text-muted hover:text-forest; }
+    .tabs a[aria-current] { @apply border-forest text-forest; }
+    .tree-board { @apply grid justify-items-center rounded-lg border border-line p-4 sm:p-8; background: radial-gradient(#d6e1d7 1px, #f7faf6 1px) 0 0 / 16px 16px; }
+    .tree-node { @apply grid justify-items-center gap-1 rounded-lg border border-line bg-white px-5 py-3 text-center text-sm; }
+    .tree-root { @apply bg-forest text-white; }
+    .tree-branches { @apply grid w-full max-w-lg grid-cols-3 gap-1.5 text-center text-xs sm:gap-3 sm:text-sm; }
+    .tree-branches li { @apply grid content-start justify-items-center gap-2; }
+    .tree-branches li::before { content: ""; @apply h-6 w-px bg-[#7b9986]; }
+    .tree-branches li > span:first-of-type { @apply rounded-md bg-[#e5edf7] px-2 py-1 font-medium text-[#31547c]; }
+    .evaluation-grid { @apply grid gap-4 min-[1120px]:grid-cols-2; }
+    .evaluation-grid th, .evaluation-grid td { @apply px-2.5; }
+    .report-title { @apply border-b border-line px-4 py-4 text-sm text-muted; }
+    .report-title strong { @apply text-ink; }
+
+    .login-layout { @apply mx-auto grid min-h-screen max-w-[1600px] md:grid-cols-[1fr_1fr]; }
+    .login-main { @apply mx-auto grid w-full max-w-[34rem] grid-rows-[auto_1fr] content-center gap-12 px-5 py-7 sm:px-12 sm:py-10; }
+    .login-form { @apply mx-auto w-full max-w-[24rem] self-center pb-8 sm:pb-14; }
+    .login-form form { @apply mt-6 grid gap-4; }
+    .login-form .field + .field { @apply mb-0; }
+    .login-form h1 { @apply text-[clamp(3rem,6vw,4.5rem)]; }
+    .password-wrap { @apply relative block; }
+    .password-wrap input { @apply pr-12; }
+    .password-wrap button { @apply absolute top-0.5 right-0.5; }
+    .demo-accounts { @apply mt-6 border-t border-line pt-4; }
+    .demo-accounts p { @apply mb-2.5 text-sm font-semibold; }
+    .demo-accounts p span { @apply font-normal text-muted; }
+    .demo-accounts .btn { @apply min-h-9 px-3 text-xs; }
+    .login-photo {
+        @apply relative m-3 hidden min-h-[36rem] flex-col justify-end gap-5 overflow-hidden rounded-2xl p-7 text-white md:flex lg:m-5 lg:p-10;
+        background-image: linear-gradient(to top, #0c291dec, #0e2b1c28 75%), var(--farm);
+    }
+    .login-photo h2 { @apply mt-3 max-w-lg font-display text-[clamp(2.5rem,5vw,4.6rem)] leading-[1.02] font-normal tracking-[-0.045em]; }
+}
+
+@media (min-width: 900px) {
+    .workspace { display: grid; grid-template-columns: 13.5rem minmax(0, 1fr); }
+    .sidebar { position: sticky; width: auto; height: 100dvh; top: 0; transform: none; translate: none; }
+    .menu-toggle, .workspace.menu-open .menu-overlay { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: 0.01ms !important; }
+}
+
+@media print {
+    body { color: black; background: white; }
+    .sidebar, .topbar, .page-actions, .toast { display: none !important; }
+    .workspace { display: block; }
+    .content { padding: 0; }
+    .panel { border: 0; }
+    .table-scroll { overflow: visible; }
+    tr { break-inside: avoid; }
+    .tag { color: black; }
+}
