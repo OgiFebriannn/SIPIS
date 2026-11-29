@@ -26,7 +26,7 @@ export function renderHasil(h) {
       <div class="col-lg-7">
         <div class="kartu kartu-body mb-3">
           <h3 class="h6">Aturan yang dipakai</h3>
-          ${h.aturan ? `<div class="p-3 rounded-3" style="background:var(--sipis-hijau-muda)">
+          ${h.aturan ? `<div class="aturan-sorot">
               <span class="fw-bold">${esc(h.aturan.no_aturan || '')}</span> ${esc(h.aturan.kondisi_teks)} <strong>MAKA</strong> prioritas ${esc(h.kelas)}</div>`
             : '<p class="text-muted small mb-0">Aturan tidak tersedia.</p>'}
           ${h.jalur?.length ? `<div class="small text-muted mt-3 mb-2">Jalur keputusan pada pohon:</div>

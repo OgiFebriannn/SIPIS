@@ -142,11 +142,21 @@ export const kosong = (teks, aksi = '') => `<div class="kosong"><i class="bi bi-
 export const infoKartu = (teks, ikon = 'bi-info-circle') =>
   `<div class="alert alert-info d-flex gap-2 align-items-start mb-0"><i class="bi ${ikon} fs-5"></i><div>${esc(teks)}</div></div>`;
 
+// Foto contoh bawaan (BananaLSD, CC BY 4.0) dipakai bila admin belum mengunggah foto penyakit.
+const FOTO_CONTOH = ['sigatoka', 'pestalotiopsis', 'cordana'];
+
 export function gambarPenyakit(p, kelas = '') {
-  return p?.gambar
-    ? `<div class="gambar ${kelas}" style="background-image:url('${esc(p.gambar)}')" role="img" aria-label="Foto ${esc(p.nama_penyakit)}"></div>`
+  const kunci = String(p?.nama_penyakit || '').trim().toLowerCase();
+  const contoh = !p?.gambar && FOTO_CONTOH.includes(kunci);
+  const url = p?.gambar || (contoh ? `/assets/img/penyakit/${kunci}.gif` : null);
+  return url
+    ? `<div class="gambar ${contoh ? 'contoh' : ''} ${kelas}" style="background-image:url('${esc(url)}')" role="img" aria-label="Foto ${esc(p.nama_penyakit)}"></div>`
     : `<div class="gambar ${kelas}" aria-hidden="true"><i class="bi bi-flower1"></i></div>`;
 }
+
+export const KREDIT_FOTO = `<p class="kredit">Foto contoh gejala dari <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10562173/#tbl2" target="_blank" rel="noopener">BananaLSD</a> ·
+  <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p>`;
+export const KREDIT_KEBUN = '<a href="https://commons.wikimedia.org/wiki/File:Banana_plantation_-_Flickr_-_exfordy.jpg" target="_blank" rel="noopener">Foto kebun · Brian Snelson, CC BY 2.0</a>';
 
 /** Paginasi sederhana. onPilih(page). */
 export function paginasi(wadah, meta, onPilih) {

@@ -93,3 +93,8 @@ tidak tersentuh.
 - Kinerja model menunjukkan kesesuaian dengan penilaian pakar, bukan kebenaran mutlak di lapangan.
 
 Dibuat sebagai bagian dari penelitian skripsi Program Studi Teknik Informatika, Universitas Muhammadiyah Kalimantan Timur.
+
+## Kredit
+
+Desain tampilan diadaptasi dari branch `frontend-demo` (Muhammad Arham Bahar). Kredit dan lisensi foto
+(Brian Snelson, CC BY 2.0; BananaLSD, CC BY 4.0) ada di [frontend/assets/img/KREDIT.md](frontend/assets/img/KREDIT.md).

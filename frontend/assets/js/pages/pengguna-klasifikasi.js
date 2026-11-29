@@ -1,6 +1,6 @@
 import { guard } from '../auth.js';
 import { get, post } from '../api.js';
-import { $, $$, esc, gambarPenyakit, tampilkanError, bersihkanError, denganTombol, infoKartu, tutupModal, KOLOM_KONDISI } from '../ui.js';
+import { $, $$, esc, gambarPenyakit, tampilkanError, bersihkanError, denganTombol, infoKartu, tutupModal, KOLOM_KONDISI, KREDIT_FOTO } from '../ui.js';
 
 await guard('pengguna', { judul: 'Klasifikasi', menu: 'klasifikasi' });
 
@@ -47,6 +47,7 @@ $('#konten').innerHTML = `
           ${gambarPenyakit(p)}<span class="centang"><i class="bi bi-check-lg"></i></span>
           <div class="isi"><h3>${esc(p.nama_penyakit)}</h3><div class="latin mb-1">${esc(p.nama_latin || '')}</div>
             <p class="small text-muted mb-0">${esc(p.gejala || p.deskripsi || '')}</p></div></div></div>`).join('')}</div>
+      ${KREDIT_FOTO}
     </section>
 
     <section class="kartu kartu-body mb-3">

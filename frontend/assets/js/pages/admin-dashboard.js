@@ -1,8 +1,8 @@
 import { guard } from '../auth.js';
 import { get } from '../api.js';
-import { $, esc, badgeKelas, persen, tanggal, gambarPenyakit, kosong, KELAS } from '../ui.js';
+import { $, esc, badgeKelas, persen, tanggal, gambarPenyakit, kosong, KELAS, KREDIT_FOTO, KREDIT_KEBUN } from '../ui.js';
 
-await guard('admin', { judul: 'Dashboard', menu: 'dashboard' });
+await guard('admin', { judul: 'Dasbor', menu: 'dashboard' });
 const { data: d } = await get('/dashboard');
 
 const stat = (warna, ikon, angka, label, sub, href) => `
@@ -16,8 +16,12 @@ const m = d.model_aktif;
 const dl = d.data_latih_per_kelas;
 
 $('#konten').innerHTML = `
-  <div class="judul-halaman"><h1>Dashboard Admin</h1>
-    <p>Ringkasan data dan model penentuan prioritas penanganan penyakit daun pisang.</p></div>
+  <section class="hero mb-4">
+    <div class="hero-teks"><h1>Dasbor Admin</h1>
+      <p>Pantau data penyakit, model prioritas, dan penilaian kondisi kebun dalam satu tempat.</p>
+      <a class="btn btn-lime" href="/admin/data-latih.html">Kelola data latih <i class="bi bi-arrow-right"></i></a></div>
+    <div class="hero-foto">${KREDIT_KEBUN}</div>
+  </section>
 
   <div class="row g-3 mb-4">
     ${stat('hijau', 'bi-bug', d.jumlah_penyakit, 'Penyakit', 'Jenis penyakit daun', '/admin/penyakit.html')}
@@ -64,7 +68,7 @@ $('#konten').innerHTML = `
       <div class="col-md-4"><div class="kartu-penyakit">${gambarPenyakit(p)}
         <div class="isi"><h3>${esc(p.nama_penyakit)}</h3><div class="latin mb-2">${esc(p.nama_latin || '')}</div>
         <p class="small mb-0 text-muted">${esc(p.deskripsi || '')}</p></div></div></div>`).join('')}
-    </div></div>
+    </div>${KREDIT_FOTO}</div>
   </div>
 
   <div class="kartu">

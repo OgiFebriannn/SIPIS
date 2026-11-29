@@ -1,21 +1,21 @@
 import { guard } from '../auth.js';
 import { get } from '../api.js';
-import { $, esc, badgeKelas, tanggal, gambarPenyakit, KELAS } from '../ui.js';
+import { $, esc, badgeKelas, tanggal, gambarPenyakit, KELAS, KREDIT_FOTO, KREDIT_KEBUN } from '../ui.js';
 
-const user = await guard('pengguna', { judul: 'Dashboard', menu: 'dashboard' });
+const user = await guard('pengguna', { judul: 'Dasbor', menu: 'dashboard' });
 const { data: d } = await get('/dashboard');
 
 $('#konten').innerHTML = `
-  <div class="kartu kartu-body mb-4" style="background:linear-gradient(120deg,#fff 55%,var(--sipis-hijau-muda))">
-    <h1 class="h3 mb-1">Halo, ${esc(user.nama)}</h1>
-    <p class="text-muted mb-3" style="max-width:60ch">Temukan bercak pada daun pisang? Pilih penyakitnya, isi kondisi kebun, dan sistem akan menentukan
-      seberapa mendesak penanganannya beserta langkah yang perlu dilakukan.</p>
-    ${d.model_tersedia ? '' : '<div class="alert alert-warning py-2">Model belum tersedia. Klasifikasi dapat dilakukan setelah admin membangun pohon keputusan.</div>'}
-    <div class="d-flex flex-wrap gap-2">
-      <a class="btn btn-primary btn-lg" href="/pengguna/klasifikasi.html"><i class="bi bi-clipboard2-pulse me-2"></i>Mulai klasifikasi</a>
-      <a class="btn btn-outline-primary btn-lg" href="/pengguna/riwayat.html"><i class="bi bi-clock-history me-2"></i>Lihat riwayat</a>
-    </div>
-  </div>
+  <section class="hero mb-4">
+    <div class="hero-teks"><h1>Halo, ${esc(user.nama)}</h1>
+      <p>Pilih penyakit yang sudah diketahui, isi kondisi kebun, lalu lihat prioritas penanganannya.</p>
+      <div class="d-flex flex-wrap gap-2">
+        <a class="btn btn-lime" href="/pengguna/klasifikasi.html">Mulai klasifikasi <i class="bi bi-arrow-right"></i></a>
+        <a class="btn btn-outline-light btn-hero-sekunder" href="/pengguna/riwayat.html">Lihat riwayat</a>
+      </div></div>
+    <div class="hero-foto">${KREDIT_KEBUN}</div>
+  </section>
+  ${d.model_tersedia ? '' : '<div class="alert alert-warning py-2">Model belum tersedia. Klasifikasi dapat dilakukan setelah admin membangun pohon keputusan.</div>'}
 
   <div class="row g-3 mb-4">
     <div class="col-6 col-md-3"><div class="stat hijau"><div class="stat-ikon"><i class="bi bi-clipboard-check"></i></div>
@@ -29,6 +29,7 @@ $('#konten').innerHTML = `
     <div class="col-md-4"><div class="kartu-penyakit">${gambarPenyakit(p)}
       <div class="isi"><h3>${esc(p.nama_penyakit)}</h3><div class="latin mb-2">${esc(p.nama_latin || '')}</div>
       <p class="small mb-0">${esc(p.gejala || p.deskripsi || '')}</p></div></div></div>`).join('')}</div>
+  <div class="mb-4" style="margin-top:-12px">${KREDIT_FOTO}</div>
 
   ${d.riwayat_terbaru.length ? `<div class="kartu"><div class="kartu-head"><h2 class="kartu-judul">Klasifikasi terakhir</h2>
     <a class="btn btn-sm btn-outline-primary ms-auto" href="/pengguna/riwayat.html">Semua riwayat</a></div>

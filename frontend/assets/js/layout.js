@@ -1,61 +1,62 @@
 import { api } from './api.js';
 import { esc, inisial, toast, $ } from './ui.js';
+import { ikon } from './ikon.js';
 
 const MENU = {
   admin: [
-    ['dashboard', 'Dashboard', 'bi-grid-1x2', '/admin/dashboard.html'],
-    ['-', 'Data master'],
-    ['penyakit', 'Data Penyakit', 'bi-bug', '/admin/penyakit.html'],
-    ['rekomendasi', 'Rekomendasi', 'bi-card-checklist', '/admin/rekomendasi.html'],
-    ['atribut', 'Atribut', 'bi-sliders', '/admin/atribut.html'],
-    ['data-latih', 'Data Latih', 'bi-table', '/admin/data-latih.html'],
-    ['-', 'Model C4.5'],
-    ['model', 'Pohon Keputusan', 'bi-diagram-3', '/admin/model.html'],
-    ['evaluasi', 'Evaluasi Model', 'bi-bar-chart-line', '/admin/evaluasi.html'],
-    ['-', 'Hasil'],
-    ['riwayat', 'Riwayat Klasifikasi', 'bi-clock-history', '/admin/riwayat.html'],
-    ['laporan', 'Laporan', 'bi-printer', '/admin/laporan.html'],
-    ['pengguna', 'Pengguna', 'bi-people', '/admin/pengguna.html'],
+    ['-', 'Ruang kerja'],
+    ['dashboard', 'Dasbor', 'home', '/admin/dashboard.html'],
+    ['penyakit', 'Data Penyakit', 'leaf', '/admin/penyakit.html'],
+    ['rekomendasi', 'Rekomendasi', 'note', '/admin/rekomendasi.html'],
+    ['atribut', 'Atribut', 'list', '/admin/atribut.html'],
+    ['data-latih', 'Data Latih', 'table', '/admin/data-latih.html'],
+    ['-', 'Model & hasil'],
+    ['model', 'Pohon Keputusan', 'tree', '/admin/model.html'],
+    ['evaluasi', 'Evaluasi Model', 'chart', '/admin/evaluasi.html'],
+    ['riwayat', 'Riwayat Klasifikasi', 'history', '/admin/riwayat.html'],
+    ['laporan', 'Laporan', 'printer', '/admin/laporan.html'],
+    ['-', 'Akun'],
+    ['pengguna', 'Pengguna', 'users', '/admin/pengguna.html'],
   ],
   pengguna: [
-    ['dashboard', 'Dashboard', 'bi-house', '/pengguna/dashboard.html'],
-    ['klasifikasi', 'Klasifikasi', 'bi-clipboard2-pulse', '/pengguna/klasifikasi.html'],
-    ['riwayat', 'Riwayat Klasifikasi', 'bi-clock-history', '/pengguna/riwayat.html'],
+    ['-', 'Ruang kerja'],
+    ['dashboard', 'Dasbor', 'home', '/pengguna/dashboard.html'],
+    ['klasifikasi', 'Klasifikasi', 'leaf', '/pengguna/klasifikasi.html'],
+    ['riwayat', 'Riwayat Klasifikasi', 'history', '/pengguna/riwayat.html'],
   ],
 };
 
 export function renderLayout(user, { judul, menu }) {
   document.title = `${judul} · SIPIS`;
   const sidebar = $('#sidebar');
-  const items = MENU[user.peran].map(([id, label, ikon, href]) => id === '-'
+  const beranda = `/${user.peran}/dashboard.html`;
+  const items = MENU[user.peran].map(([id, label, gambar, href]) => id === '-'
     ? `<li class="menu-label">${esc(label)}</li>`
-    : `<li><a href="${href}" class="${id === menu ? 'aktif' : ''}"${id === menu ? ' aria-current="page"' : ''}><i class="bi ${ikon}"></i>${esc(label)}</a></li>`).join('');
+    : `<li><a href="${href}" class="${id === menu ? 'aktif' : ''}"${id === menu ? ' aria-current="page"' : ''}>${ikon(gambar)}${esc(label)}</a></li>`).join('');
   sidebar.className = 'app-sidebar';
   sidebar.innerHTML = `
-    <a class="brand" href="${MENU[user.peran][0][3]}">
-      <span class="brand-logo"><i class="bi bi-flower1"></i></span>
-      <span><span class="brand-nama d-block">SIPIS</span><span class="brand-sub">Prioritas Penyakit Daun Pisang</span></span>
+    <a class="brand" href="${beranda}">
+      <span class="brand-mark">${ikon('leaf')}</span>
+      <span><strong>SPK Daun Pisang</strong><small>Prioritas penanganan</small></span>
     </a>
-    <ul class="menu">${items}</ul>`;
+    <nav aria-label="Menu utama"><ul class="menu">${items}</ul></nav>
+    <div class="sidebar-bawah"><button type="button" class="logout" id="menu-logout">${ikon('exit')}Keluar</button></div>`;
 
-  const beranda = MENU[user.peran][0];
+  const peran = user.peran === 'admin' ? 'Admin' : 'Pengguna';
   $('#topbar').className = 'topbar';
   $('#topbar').innerHTML = `
-    <button class="btn btn-light d-lg-none" id="buka-menu" aria-label="Buka menu"><i class="bi bi-list fs-5"></i></button>
-    <nav aria-label="breadcrumb" class="d-none d-sm-block"><ol class="breadcrumb">
-      ${menu !== 'dashboard' ? `<li class="breadcrumb-item"><a href="${beranda[3]}">Dashboard</a></li>` : ''}
-      <li class="breadcrumb-item active" aria-current="page">${esc(judul)}</li></ol></nav>
-    <div class="ms-auto dropdown">
-      <button class="btn btn-light d-flex align-items-center gap-2" data-bs-toggle="dropdown" aria-expanded="false">
+    <div class="lokasi">
+      <button class="btn btn-light d-lg-none" id="buka-menu" aria-label="Buka menu"><i class="bi bi-list fs-5"></i></button>
+      <span class="area d-none d-sm-inline">${peran} /</span> <strong>${esc(judul)}</strong>
+    </div>
+    <div class="dropdown">
+      <button class="akun d-flex align-items-center gap-2" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Menu akun">
         <span class="avatar">${inisial(user.nama)}</span>
-        <span class="d-none d-md-inline text-start lh-sm"><span class="d-block fw-semibold">${esc(user.nama)}</span>
-          <small class="text-muted">${user.peran === 'admin' ? 'Admin (pakar)' : 'Pengguna'}</small></span>
+        <span class="d-none d-sm-inline text-start lh-sm"><span class="d-block fw-semibold">${esc(user.nama)}</span><small>${peran}</small></span>
         <i class="bi bi-chevron-down small"></i>
       </button>
       <ul class="dropdown-menu dropdown-menu-end">
         <li><button class="dropdown-item" id="menu-password"><i class="bi bi-key me-2"></i>Ganti password</button></li>
-        <li><hr class="dropdown-divider"></li>
-        <li><button class="dropdown-item text-danger" id="menu-logout"><i class="bi bi-box-arrow-right me-2"></i>Keluar</button></li>
       </ul>
     </div>`;
 
