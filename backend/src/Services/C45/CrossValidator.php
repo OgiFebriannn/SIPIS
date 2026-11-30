@@ -20,6 +20,8 @@ final class CrossValidator
 
     /**
      * Pembagian lipatan deterministik. $kasus wajib punya 'id'.
+     * Sama dengan skrip penelitian (run.py): random.seed(seed); untuk setiap kelas (Tinggi, Sedang, Rendah)
+     * kasus diurutkan menurut id, diacak dengan random.shuffle, lalu kasus ke-i masuk lipatan (i mod k) + 1.
      * @return array<int|string, int> [id kasus => nomor fold 1..k]
      */
     public static function bagiFold(array $kasus, int $k, int $seed): array
@@ -28,22 +30,15 @@ final class CrossValidator
         foreach ($kasus as $c) {
             $perKelas[$c['kelas']][] = $c['id'];
         }
-        mt_srand($seed);
+        $rng = new PyRandom($seed);
         $fold = [];
-        $giliran = 0;
         foreach (Entropy::KELAS as $kelas) {
             $ids = $perKelas[$kelas] ?? [];
             sort($ids);
-            for ($i = count($ids) - 1; $i > 0; $i--) { // Fisher–Yates
-                $j = mt_rand(0, $i);
-                [$ids[$i], $ids[$j]] = [$ids[$j], $ids[$i]];
-            }
-            foreach ($ids as $id) {
-                $fold[$id] = ($giliran % $k) + 1;
-                $giliran++;
+            foreach ($rng->shuffle($ids) as $i => $id) {
+                $fold[$id] = ($i % $k) + 1;
             }
         }
-        mt_srand(); // kembalikan generator ke keadaan acak
         return $fold;
     }
 

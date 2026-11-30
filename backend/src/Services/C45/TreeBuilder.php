@@ -45,7 +45,9 @@ final class TreeBuilder
         if ($n === 0) {
             return $this->daun($id, $kelasInduk ?? Entropy::KELAS[0], $dist);
         }
-        $mayoritas = Entropy::mayoritas($dist, $kelasInduk);
+        // Seri → urutan kanonik (Tinggi, Sedang, Rendah), sama dengan skrip penelitian (c45.py).
+        // Kelas induk hanya dipakai untuk cabang tanpa data (di atas).
+        $mayoritas = Entropy::mayoritas($dist);
         if (count(array_filter($dist)) === 1 || !$kandidat) {
             return $this->daun($id, $mayoritas, $dist);
         }
