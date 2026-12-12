@@ -154,8 +154,8 @@ CREATE TABLE riwayat_klasifikasi (
 INSERT INTO atribut (kode, kolom, nama_atribut, satuan, petunjuk, urutan) VALUES
 ('A1','curah_hujan','Curah hujan dalam satu minggu','mm/minggu',
  'Jumlahkan curah hujan harian 7 hari terakhir (data BMKG/penakar hujan).',1),
-('A2','luas_terdampak','Luas kebun terdampak','% luas kebun',
- 'Luas area bergejala dibagi luas kebun, dikali 100.',2),
+('A2','luas_terdampak','Luas kebun terdampak','% tanaman',
+ 'Jumlah tanaman bergejala dibagi jumlah seluruh tanaman di kebun, dikali 100.',2),
 ('A3','jarak_tanam','Jarak antartanaman','meter',
  'Ukur jarak rata-rata antarbatang pisang dalam satu baris.',3),
 ('A4','fase_pertumbuhan','Fase pertumbuhan',NULL,
@@ -163,14 +163,14 @@ INSERT INTO atribut (kode, kolom, nama_atribut, satuan, petunjuk, urutan) VALUES
 ('A5','penyakit_id','Penyakit',NULL,'Pilih penyakit yang ditemukan.',5);
 
 INSERT INTO nilai_atribut (atribut_id, nilai, batas_bawah, batas_atas, keterangan, urutan) VALUES
-(1,'Rendah',NULL,25,'< 25 mm per minggu',1),
-(1,'Sedang',25,75,'25 – 75 mm per minggu',2),
-(1,'Tinggi',75,NULL,'> 75 mm per minggu',3),
-(2,'Sempit',NULL,10,'< 10% luas kebun',1),
-(2,'Sedang',10,30,'10 – 30% luas kebun',2),
-(2,'Luas',30,NULL,'> 30% luas kebun',3),
-(3,'Rapat',NULL,2,'< 2 m',1),
-(3,'Sedang',2,3,'2 – 3 m',2),
+(1,'Rendah',NULL,30,'< 30 mm per minggu',1),
+(1,'Sedang',30,50,'30 – 50 mm per minggu',2),
+(1,'Tinggi',50,NULL,'> 50 mm per minggu',3),
+(2,'Sempit',NULL,25,'≤ 25% tanaman bergejala',1),
+(2,'Sedang',25,50,'> 25 – 50% tanaman bergejala',2),
+(2,'Luas',50,NULL,'> 50% tanaman bergejala',3),
+(3,'Rapat',NULL,2.5,'< 2,5 m',1),
+(3,'Sedang',2.5,3,'2,5 – 3 m',2),
 (3,'Renggang',3,NULL,'> 3 m',3),
 (4,'Vegetatif',NULL,NULL,'Tanaman masih berupa tunas, belum berbuah',1),
 (4,'Generatif Awal',NULL,NULL,'Tanaman mulai berbuah (keluar jantung)',2),
