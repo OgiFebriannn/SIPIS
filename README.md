@@ -1,8 +1,9 @@
 # SIPIS — Sistem Penentuan Prioritas Penanganan Penyakit Daun Pisang
 
 Aplikasi web untuk menentukan **prioritas penanganan** serangan penyakit daun pisang (Sigatoka, Pestalotiopsis,
-Cordana) berdasarkan kondisi kebun, menggunakan **Decision Tree C4.5**. Pakar memberi label pada kasus (data latih),
-C4.5 membentuk aturan IF–THEN, lalu petani atau penyuluh mengisi kondisi kebun dan mendapatkan kelas prioritas
+Cordana) berdasarkan kondisi kebun, menggunakan **Decision Tree C4.5**. Kelas prioritas pada data latih ditetapkan
+dengan aturan skor yang disusun peneliti dari literatur dan wawancara awal pakar, lalu diperiksa dua pakar Agroteknologi.
+C4.5 membentuk aturan IF–THEN dari data tersebut, lalu petani atau penyuluh mengisi kondisi kebun dan mendapatkan kelas prioritas
 beserta rekomendasi tindakan.
 
 | Kelas | Arti |
@@ -87,10 +88,16 @@ tidak tersentuh.
 
 ## Catatan
 
-- Batas tingkat atribut dan isi rekomendasi tindakan pada seed masih contoh. Ganti dengan hasil wawancara pakar
-  lewat menu **Atribut** dan **Rekomendasi**.
-- Data latih bawaan adalah 14 data ilustrasi untuk pengujian, bukan data pakar.
-- Kinerja model menunjukkan kesesuaian dengan penilaian pakar, bukan kebenaran mutlak di lapangan.
+- Batas tingkat atribut pada seed mengikuti naskah penelitian: curah hujan < 30 / 30–50 / > 50 mm per minggu,
+  luas terdampak ≤ 25 / > 25–50 / > 50% tanaman bergejala, jarak tanam < 2,5 / 2,5–3 / > 3 m. Batas ini usulan peneliti
+  yang dinilai relevan oleh pakar, tetapi belum batas baku dan perlu diuji pada kondisi setempat.
+- Sistem memakai rentang setengah terbuka (batas bawah ≤ x < batas atas). Nilai yang tepat sama dengan batas
+  (50 mm, 25%, 3 m) masuk ke tingkat di atasnya.
+- Isi rekomendasi tindakan pada seed masih contoh dari literatur. Ganti lewat menu **Rekomendasi**.
+- Data latih bawaan adalah 14 data ilustrasi untuk pengujian. 100 kasus penelitian, skrip analisis, dan hasilnya
+  ada di folder `penelitian/`.
+- Label kasus berasal dari aturan skor, sehingga akurasi model menunjukkan seberapa baik C4.5 menirukan aturan itu,
+  bukan ketepatan terhadap kondisi kebun nyata. Validasi lapangan belum dilakukan.
 
 Dibuat sebagai bagian dari penelitian skripsi Program Studi Teknik Informatika, Universitas Muhammadiyah Kalimantan Timur.
 
