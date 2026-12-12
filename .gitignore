@@ -4,6 +4,7 @@
 !/README.md
 !/backend/
 !/frontend/
+!/penelitian/
 
 # Kredensial lokal dan berkas unggahan pengguna
 backend/config.local.php
@@ -14,3 +15,4 @@ backend/public/uploads/*
 .env
 .DS_Store
 Thumbs.db
+__pycache__/
