@@ -1,0 +1,101 @@
+No,A1,A2,A3,A4,A5,Skor,Label skor,Pakar 2,Bagian,Prediksi
+1,Sedang,Luas,Sedang,Generatif Awal,Pestalotiopsis,9,Tinggi,Tinggi,latih,Tinggi
+2,Tinggi,Luas,Sedang,Menjelang Panen,Cordana,10,Tinggi,Tinggi,latih,Tinggi
+3,Sedang,Luas,Rapat,Generatif Awal,Pestalotiopsis,11,Tinggi,Tinggi,latih,Tinggi
+4,Rendah,Luas,Rapat,Generatif Awal,Pestalotiopsis,10,Tinggi,Tinggi,latih,Tinggi
+5,Tinggi,Sedang,Sedang,Vegetatif,Sigatoka,9,Tinggi,Tinggi,latih,Tinggi
+6,Rendah,Luas,Renggang,Menjelang Panen,Pestalotiopsis,5,Sedang,Sedang,latih,Tinggi
+7,Rendah,Sempit,Renggang,Menjelang Panen,Sigatoka,3,Rendah,Rendah,latih,Rendah
+8,Tinggi,Sedang,Rapat,Vegetatif,Cordana,10,Tinggi,Sedang,latih,Tinggi
+9,Tinggi,Sempit,Renggang,Generatif Awal,Pestalotiopsis,4,Rendah,Rendah,latih,Rendah
+10,Sedang,Sempit,Rapat,Vegetatif,Sigatoka,8,Sedang,Sedang,latih,Sedang
+11,Tinggi,Luas,Rapat,Generatif Awal,Cordana,13,Tinggi,Tinggi,latih,Tinggi
+12,Sedang,Luas,Renggang,Menjelang Panen,Pestalotiopsis,6,Sedang,Sedang,latih,Tinggi
+13,Tinggi,Sempit,Sedang,Generatif Awal,Pestalotiopsis,6,Sedang,Sedang,latih,Sedang
+14,Tinggi,Sedang,Rapat,Generatif Awal,Pestalotiopsis,10,Tinggi,Sedang,latih,Tinggi
+15,Tinggi,Sedang,Renggang,Menjelang Panen,Sigatoka,7,Sedang,Sedang,latih,Sedang
+16,Rendah,Sedang,Renggang,Vegetatif,Sigatoka,5,Sedang,Sedang,latih,Rendah
+17,Rendah,Sedang,Rapat,Generatif Awal,Cordana,9,Tinggi,Sedang,latih,Sedang
+18,Tinggi,Sempit,Renggang,Menjelang Panen,Cordana,4,Rendah,Rendah,latih,Rendah
+19,Rendah,Sempit,Renggang,Menjelang Panen,Cordana,2,Rendah,Rendah,latih,Rendah
+20,Sedang,Sempit,Renggang,Generatif Awal,Pestalotiopsis,3,Rendah,Rendah,latih,Rendah
+21,Sedang,Sempit,Renggang,Generatif Awal,Cordana,4,Rendah,Rendah,latih,Rendah
+22,Rendah,Sedang,Renggang,Menjelang Panen,Pestalotiopsis,3,Rendah,Rendah,latih,Rendah
+23,Rendah,Sedang,Renggang,Generatif Awal,Pestalotiopsis,4,Rendah,Rendah,latih,Rendah
+24,Rendah,Sempit,Renggang,Vegetatif,Pestalotiopsis,1,Rendah,Rendah,latih,Rendah
+25,Sedang,Sempit,Rapat,Vegetatif,Cordana,7,Sedang,Sedang,latih,Sedang
+26,Sedang,Luas,Rapat,Vegetatif,Pestalotiopsis,10,Tinggi,Tinggi,latih,Tinggi
+27,Tinggi,Luas,Renggang,Menjelang Panen,Sigatoka,9,Tinggi,Tinggi,latih,Tinggi
+28,Tinggi,Luas,Renggang,Generatif Awal,Cordana,9,Tinggi,Tinggi,latih,Tinggi
+29,Rendah,Sempit,Renggang,Menjelang Panen,Pestalotiopsis,1,Rendah,Rendah,latih,Rendah
+30,Sedang,Sempit,Renggang,Vegetatif,Sigatoka,4,Rendah,Rendah,latih,Rendah
+31,Rendah,Sempit,Renggang,Generatif Awal,Cordana,3,Rendah,Rendah,latih,Rendah
+32,Rendah,Sedang,Renggang,Vegetatif,Cordana,4,Rendah,Rendah,latih,Rendah
+33,Tinggi,Sedang,Sedang,Menjelang Panen,Sigatoka,9,Tinggi,Tinggi,latih,Tinggi
+34,Rendah,Sempit,Sedang,Vegetatif,Cordana,4,Rendah,Rendah,latih,Rendah
+35,Tinggi,Luas,Sedang,Vegetatif,Pestalotiopsis,9,Tinggi,Tinggi,latih,Tinggi
+36,Tinggi,Sedang,Renggang,Generatif Awal,Cordana,7,Sedang,Sedang,latih,Sedang
+37,Tinggi,Sempit,Renggang,Menjelang Panen,Pestalotiopsis,3,Rendah,Rendah,latih,Rendah
+38,Sedang,Sempit,Rapat,Vegetatif,Pestalotiopsis,6,Sedang,Sedang,latih,Sedang
+39,Sedang,Sempit,Sedang,Vegetatif,Pestalotiopsis,4,Rendah,Rendah,latih,Sedang
+40,Tinggi,Luas,Rapat,Menjelang Panen,Cordana,12,Tinggi,Tinggi,latih,Tinggi
+41,Rendah,Luas,Renggang,Vegetatif,Cordana,6,Sedang,Sedang,latih,Tinggi
+42,Sedang,Sempit,Renggang,Menjelang Panen,Pestalotiopsis,2,Rendah,Rendah,latih,Rendah
+43,Rendah,Luas,Rapat,Vegetatif,Pestalotiopsis,9,Tinggi,Tinggi,latih,Tinggi
+44,Tinggi,Sempit,Renggang,Vegetatif,Cordana,4,Rendah,Rendah,latih,Rendah
+45,Rendah,Sempit,Sedang,Vegetatif,Pestalotiopsis,3,Rendah,Rendah,latih,Rendah
+46,Sedang,Luas,Sedang,Vegetatif,Cordana,9,Tinggi,Tinggi,latih,Tinggi
+47,Tinggi,Sempit,Sedang,Menjelang Panen,Pestalotiopsis,5,Sedang,Sedang,latih,Sedang
+48,Sedang,Luas,Rapat,Menjelang Panen,Sigatoka,12,Tinggi,Tinggi,latih,Tinggi
+49,Rendah,Sempit,Sedang,Menjelang Panen,Cordana,4,Rendah,Rendah,latih,Rendah
+50,Tinggi,Sempit,Sedang,Generatif Awal,Cordana,7,Sedang,Sedang,latih,Sedang
+51,Sedang,Luas,Sedang,Vegetatif,Pestalotiopsis,8,Sedang,Sedang,latih,Tinggi
+52,Rendah,Sedang,Sedang,Vegetatif,Cordana,6,Sedang,Sedang,latih,Sedang
+53,Tinggi,Sedang,Sedang,Generatif Awal,Cordana,9,Tinggi,Sedang,latih,Tinggi
+54,Rendah,Luas,Rapat,Generatif Awal,Sigatoka,12,Tinggi,Tinggi,latih,Tinggi
+55,Tinggi,Luas,Sedang,Vegetatif,Cordana,10,Tinggi,Tinggi,latih,Tinggi
+56,Tinggi,Luas,Renggang,Vegetatif,Sigatoka,9,Tinggi,Tinggi,latih,Tinggi
+57,Rendah,Luas,Rapat,Vegetatif,Sigatoka,11,Tinggi,Tinggi,latih,Tinggi
+58,Tinggi,Sempit,Renggang,Menjelang Panen,Sigatoka,5,Sedang,Sedang,latih,Rendah
+59,Rendah,Sempit,Renggang,Vegetatif,Sigatoka,3,Rendah,Rendah,latih,Rendah
+60,Tinggi,Sedang,Renggang,Menjelang Panen,Cordana,6,Sedang,Sedang,latih,Sedang
+61,Sedang,Luas,Renggang,Generatif Awal,Sigatoka,9,Tinggi,Tinggi,latih,Tinggi
+62,Tinggi,Sempit,Renggang,Vegetatif,Sigatoka,5,Sedang,Sedang,latih,Rendah
+63,Sedang,Sedang,Sedang,Menjelang Panen,Cordana,7,Sedang,Sedang,latih,Sedang
+64,Sedang,Sempit,Rapat,Generatif Awal,Pestalotiopsis,7,Sedang,Sedang,latih,Sedang
+65,Sedang,Sempit,Sedang,Vegetatif,Sigatoka,6,Sedang,Sedang,latih,Sedang
+66,Sedang,Sempit,Renggang,Menjelang Panen,Cordana,3,Rendah,Rendah,latih,Rendah
+67,Rendah,Sedang,Renggang,Menjelang Panen,Cordana,4,Rendah,Rendah,latih,Rendah
+68,Sedang,Luas,Sedang,Menjelang Panen,Pestalotiopsis,8,Sedang,Sedang,latih,Tinggi
+69,Rendah,Sempit,Renggang,Vegetatif,Cordana,2,Rendah,Rendah,latih,Rendah
+70,Rendah,Sedang,Sedang,Generatif Awal,Pestalotiopsis,6,Sedang,Sedang,latih,Sedang
+71,Rendah,Luas,Renggang,Vegetatif,Sigatoka,7,Sedang,Sedang,latih,Tinggi
+72,Tinggi,Luas,Sedang,Vegetatif,Sigatoka,11,Tinggi,Tinggi,latih,Tinggi
+73,Sedang,Luas,Rapat,Menjelang Panen,Pestalotiopsis,10,Tinggi,Tinggi,latih,Tinggi
+74,Sedang,Sedang,Sedang,Menjelang Panen,Sigatoka,8,Sedang,Sedang,latih,Sedang
+75,Sedang,Luas,Rapat,Menjelang Panen,Cordana,11,Tinggi,Tinggi,latih,Tinggi
+76,Rendah,Sedang,Rapat,Vegetatif,Pestalotiopsis,7,Sedang,Sedang,latih,Sedang
+77,Rendah,Sedang,Rapat,Vegetatif,Cordana,8,Sedang,Sedang,latih,Sedang
+78,Tinggi,Luas,Sedang,Menjelang Panen,Pestalotiopsis,9,Tinggi,Tinggi,latih,Tinggi
+79,Tinggi,Sempit,Sedang,Menjelang Panen,Sigatoka,7,Sedang,Sedang,latih,Sedang
+80,Rendah,Sedang,Sedang,Vegetatif,Sigatoka,7,Sedang,Sedang,latih,Sedang
+81,Rendah,Sempit,Renggang,Generatif Awal,Sigatoka,4,Rendah,Sedang,uji,Rendah
+82,Tinggi,Sempit,Rapat,Vegetatif,Cordana,8,Sedang,Sedang,uji,Sedang
+83,Tinggi,Sedang,Renggang,Vegetatif,Sigatoka,7,Sedang,Sedang,uji,Sedang
+84,Sedang,Luas,Rapat,Generatif Awal,Cordana,12,Tinggi,Tinggi,uji,Tinggi
+85,Sedang,Sempit,Sedang,Menjelang Panen,Pestalotiopsis,4,Rendah,Rendah,uji,Sedang
+86,Tinggi,Sempit,Renggang,Generatif Awal,Cordana,5,Sedang,Sedang,uji,Rendah
+87,Rendah,Sempit,Renggang,Generatif Awal,Pestalotiopsis,2,Rendah,Rendah,uji,Rendah
+88,Tinggi,Luas,Rapat,Menjelang Panen,Pestalotiopsis,11,Tinggi,Tinggi,uji,Tinggi
+89,Tinggi,Luas,Renggang,Vegetatif,Pestalotiopsis,7,Sedang,Sedang,uji,Tinggi
+90,Sedang,Sempit,Renggang,Menjelang Panen,Sigatoka,4,Rendah,Rendah,uji,Rendah
+91,Sedang,Luas,Rapat,Vegetatif,Sigatoka,12,Tinggi,Tinggi,uji,Tinggi
+92,Tinggi,Sempit,Sedang,Vegetatif,Pestalotiopsis,5,Sedang,Sedang,uji,Sedang
+93,Rendah,Sedang,Renggang,Vegetatif,Pestalotiopsis,3,Rendah,Rendah,uji,Rendah
+94,Sedang,Sempit,Renggang,Vegetatif,Cordana,3,Rendah,Rendah,uji,Rendah
+95,Sedang,Sedang,Rapat,Generatif Awal,Pestalotiopsis,9,Tinggi,Sedang,uji,Tinggi
+96,Tinggi,Luas,Sedang,Generatif Awal,Pestalotiopsis,10,Tinggi,Tinggi,uji,Tinggi
+97,Tinggi,Luas,Rapat,Vegetatif,Sigatoka,13,Tinggi,Tinggi,uji,Tinggi
+98,Tinggi,Luas,Renggang,Generatif Awal,Sigatoka,10,Tinggi,Tinggi,uji,Tinggi
+99,Rendah,Luas,Renggang,Generatif Awal,Sigatoka,8,Sedang,Tinggi,uji,Tinggi
+100,Rendah,Luas,Sedang,Menjelang Panen,Cordana,8,Sedang,Sedang,uji,Tinggi

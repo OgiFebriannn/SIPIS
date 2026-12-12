@@ -1,0 +1,60 @@
+== base
+pruned CV acc 75.00 mp 75.33 mr 75.99 recSed 46.43 wk1 0.727 wk2 0.823 two 0 | test 75.0 15 nodes/leaves (20, 13) root A2
+full CV acc 73.75 mp 73.84 mr 74.21 recSed 57.14 wk1 0.704 wk2 0.802 two 0 | test 80.0 16 nodes/leaves (37, 24) root A2
+{'Tinggi': [24, 4, 0], 'Sedang': [11, 13, 4], 'Rendah': [0, 1, 23]} [0.8571428571428571, 0.4642857142857143, 0.9583333333333334]
+== CF/m
+cf0.1 m1 CV acc 72.50 mp 72.44 mr 73.21 recSed 50.00 wk1 0.694 wk2 0.799 two 0 | test 80.0 16 nodes/leaves (24, 15) root A2
+cf0.1 m2 CV acc 68.75 mp 68.59 mr 69.64 recSed 39.29 wk1 0.657 wk2 0.777 two 0 | test 75.0 15 nodes/leaves (18, 12) root A2
+cf0.1 m3 CV acc 63.75 mp 64.22 mr 64.09 recSed 39.29 wk1 0.593 wk2 0.730 two 0 | test 75.0 15 nodes/leaves (18, 12) root A2
+cf0.25 m1 CV acc 77.50 mp 77.37 mr 78.37 recSed 57.14 wk1 0.750 wk2 0.836 two 0 | test 80.0 16 nodes/leaves (24, 15) root A2
+cf0.25 m2 CV acc 75.00 mp 75.33 mr 75.99 recSed 46.43 wk1 0.727 wk2 0.823 two 0 | test 75.0 15 nodes/leaves (20, 13) root A2
+cf0.25 m3 CV acc 68.75 mp 68.76 mr 69.25 recSed 39.29 wk1 0.656 wk2 0.776 two 0 | test 75.0 15 nodes/leaves (18, 12) root A2
+cf0.5 m1 CV acc 77.50 mp 77.75 mr 78.17 recSed 67.86 wk1 0.744 wk2 0.827 two 0 | test 85.0 17 nodes/leaves (32, 20) root A2
+cf0.5 m2 CV acc 72.50 mp 72.37 mr 73.41 recSed 53.57 wk1 0.692 wk2 0.796 two 0 | test 80.0 16 nodes/leaves (26, 17) root A2
+cf0.5 m3 CV acc 66.25 mp 66.29 mr 66.87 recSed 39.29 wk1 0.625 wk2 0.754 two 0 | test 80.0 16 nodes/leaves (24, 16) root A2
+== forced roots
+root A1 CV acc 80.00 mp 80.47 mr 80.36 recSed 57.14 wk1 0.767 wk2 0.831 two 1 | test 75.0 15 nodes/leaves (29, 19) root A1
+root A2 CV acc 75.00 mp 75.33 mr 75.99 recSed 46.43 wk1 0.727 wk2 0.823 two 0 | test 75.0 15 nodes/leaves (20, 13) root A2
+root A3 CV acc 75.00 mp 74.76 mr 75.99 recSed 57.14 wk1 0.720 wk2 0.814 two 0 | test 80.0 16 nodes/leaves (26, 17) root A3
+root A4 CV acc 53.75 mp 54.62 mr 54.17 recSed 39.29 wk1 0.440 wk2 0.580 two 2 | test 65.0 13 nodes/leaves (24, 16) root A4
+root A5 CV acc 56.25 mp 56.93 mr 56.55 recSed 39.29 wk1 0.484 wk2 0.632 two 1 | test 70.0 14 nodes/leaves (32, 21) root A5
+== baselines
+majority CV acc 35.00 mp 11.67 mr 33.33 recSed 0.00 wk1 0.000 wk2 0.000 two 24 | test 35.0 7 
+nb CV acc 83.75 mp 84.18 mr 83.93 recSed 71.43 wk1 0.816 wk2 0.877 two 0 | test 75.0 15 
+olr CV acc 90.00 mp 90.34 mr 90.08 recSed 85.71 wk1 0.886 wk2 0.923 two 0 | test 100.0 20 
+corrected t 0.008333333333333337 0.14952999607985282 0.8844326418030709
+p 77.64999999999999 2.9850215301323266
+f 76.08749999999999 2.6806863944621617
+w l tie 66 20 14
+60 80 (64.5, 83.2)
+24 28 (68.5, 94.3)
+13 28 (29.5, 64.2)
+23 24 (79.8, 99.3)
+15 20 (53.1, 88.8)
+14 20 (48.1, 85.5)
+7 7 (64.6, 100.0)
+3 7 (15.8, 75.0)
+5 6 (43.6, 97.0)
+16 20 (58.4, 91.9)
+P2 labels final model all100 acc 81.00 mp 82.82 mr 83.53 recSed 57.50 wk1 0.788 wk2 0.859 two 0 81 [1.0, 0.575, 0.931]
+score labels all100 acc 84.00 mp 84.86 mr 84.44 recSed 62.86 wk1 0.824 wk2 0.885 two 0 84
+P2 labels final model train80 acc 83.75 mp 85.48 mr 86.11 recSed 62.50 wk1 0.818 wk2 0.879 two 0 67 [1.0, 0.625, 0.958]
+score labels train80 acc 86.25 mp 86.92 mr 86.71 recSed 67.86 wk1 0.848 wk2 0.900 two 0 69
+P2 labels final model test20 acc 70.00 mp 70.56 mr 72.50 recSed 37.50 wk1 0.667 wk2 0.779 two 0 14 [1.0, 0.375, 0.8]
+score labels test20 acc 75.00 mp 76.11 mr 75.40 recSed 42.86 wk1 0.728 wk2 0.825 two 0 15
+cv100 retrain P2 acc 75.00 mp 75.25 mr 76.30 recSed 62.50 wk1 0.709 wk2 0.800 two 0
+cv100 score acc 75.00 mp 74.97 mr 75.56 recSed 57.14 wk1 0.719 wk2 0.814 two 0
+cv80 retrain P2 acc 77.50 mp 77.82 mr 78.82 recSed 65.62 wk1 0.738 wk2 0.820 two 0
+retrain P2 test 14 (10, 7) A2
+kappa classes P1vsP2 acc 93.00 mp 93.92 mr 93.17 recSed 97.14 wk1 0.919 wk2 0.944 two 0
+cohen 0.8946576373212943
+combos 80 20
+== kepekaan bobot skor
+S0 dasar (9, 5) Counter({'Tinggi': 28, 'Sedang': 28, 'Rendah': 24}) root A2 2nd {'Luas': None, 'Sedang': 'A3', 'Sempit': 'A3'} rules 13 cv 75.0 chg 0 agree243 243
+S1 bobot setara 0-2 (A2,A3) (6, 4) Counter({'Tinggi': 33, 'Sedang': 27, 'Rendah': 20}) root A2 2nd {'Luas': None, 'Sedang': 'A1', 'Sempit': 'A1'} rules 9 cv 62.5 chg 18 agree243 189
+S2 A4 tanaman tua tertinggi (8, 4) Counter({'Tinggi': 33, 'Sedang': 30, 'Rendah': 17}) root A2 2nd {'Luas': None, 'Sedang': 'A1', 'Sempit': 'A3'} rules 9 cv 67.5 chg 15 agree243 195
+S3 A5 0-4 (10, 5) Counter({'Sedang': 40, 'Tinggi': 26, 'Rendah': 14}) root A2 2nd {'Luas': 'A5', 'Sedang': 'A3', 'Sempit': 'A5'} rules 18 cv 66.25 chg 20 agree243 177
+S4 A5 Sigatoka 4, lain 0 (9, 4) Counter({'Sedang': 32, 'Tinggi': 30, 'Rendah': 18}) root A2 2nd {'Luas': 'A3', 'Sedang': 'A5', 'Sempit': 'A5'} rules 14 cv 63.75 chg 21 agree243 144
+S5 ambang 10/6 (10, 6) Counter({'Sedang': 36, 'Rendah': 29, 'Tinggi': 15}) root A3 2nd {'Rapat': 'A2', 'Renggang': 'A2', 'Sedang': None} rules 9 cv 81.25 chg 21 agree243 153
+S6 ambang 8/4 (8, 4) Counter({'Sedang': 34, 'Tinggi': 33, 'Rendah': 13}) root A2 2nd {'Luas': None, 'Sedang': 'A3', 'Sempit': 'A3'} rules 11 cv 76.25 chg 22 agree243 198
+final vs score on 243 180
