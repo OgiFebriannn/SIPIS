@@ -75,7 +75,7 @@ function formNilai(a, n = null) {
       <div class="col-4"><label class="form-label" for="f-urut">Urutan</label><input class="form-control" type="number" min="1" id="f-urut" name="urutan" value="${n?.urutan ?? a.nilai.length + 1}"></div>
       <div class="col-6"><label class="form-label" for="f-bb">Batas bawah ${a.satuan ? `(${esc(a.satuan)})` : ''}</label><input class="form-control" type="number" step="any" id="f-bb" name="batas_bawah" value="${n?.batas_bawah ?? ''}"></div>
       <div class="col-6"><label class="form-label" for="f-ba">Batas atas ${a.satuan ? `(${esc(a.satuan)})` : ''}</label><input class="form-control" type="number" step="any" id="f-ba" name="batas_atas" value="${n?.batas_atas ?? ''}"></div>
-      <div class="col-12"><label class="form-label" for="f-ket">Keterangan</label><input class="form-control" id="f-ket" name="keterangan" value="${esc(n?.keterangan || '')}" placeholder="mis. 25 – 75 mm per minggu"></div></div>`,
+      <div class="col-12"><label class="form-label" for="f-ket">Keterangan</label><input class="form-control" id="f-ket" name="keterangan" value="${esc(n?.keterangan || '')}" placeholder="mis. 30 – 50 mm per minggu"></div></div>`,
     onSimpan: async (d) => {
       if (n) await put(`/nilai-atribut/${n.id}`, d);
       else await post(`/atribut/${a.id}/nilai`, d);
